@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MOG DATA HUB - Buy Data Fast, Cheap & Secure</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,Helvetica,sans-serif}
+body{background:#f2f6ff;color:#111}
+header{background:linear-gradient(135deg,#0b5cff,#00c853);color:#fff;padding:22px 16px;text-align:center}
+header h1{font-size:28px;letter-spacing:1px}
+header p{margin-top:6px;opacity:.95}
+.badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.badges span{background:rgba(255,255,255,.22);padding:6px 12px;border-radius:20px;font-size:13px;font-weight:bold}
+.wrap{max-width:980px;margin:0 auto;padding:16px}
+.search{margin:14px 0}
+.search input{width:100%;padding:14px;border:2px solid #ddd;border-radius:12px;font-size:16px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 16px}
+.tabs button{padding:11px 16px;border:none;border-radius:20px;background:#e8eeff;cursor:pointer;font-weight:bold;font-size:14px}
+.tabs button.active{background:#0b5cff;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.card{background:#fff;border-radius:14px;padding:16px;text-align:center;box-shadow:0 3px 12px rgba(0,0,0,.07);border:1px solid #eef1f7}
+.card h3{font-size:22px;color:#0b5cff}
+.card p{color:#666;font-size:13px;margin:4px 0}
+.card .price{font-size:20px;font-weight:bold;margin:8px 0}
+.card a{display:block;background:#00c853;color:#fff;text-decoration:none;padding:11px;border-radius:10px;font-weight:bold;margin-top:8px}
+.card a:hover{background:#00a344}
+.note{background:#fff3cd;border:1px solid #ffe08a;padding:12px;border-radius:12px;margin-top:18px;font-size:14px}
+.help{background:#fff;padding:16px;border-radius:14px;margin-top:14px}
+.help h2{font-size:18px;margin-bottom:8px}
+.help p{line-height:1.6;color:#444;font-size:14px}
+footer{text-align:center;padding:20px;color:#777;font-size:13px}
+.whatsapp{position:fixed;bottom:18px;right:18px;background:#25D366;color:#fff;padding:13px 16px;border-radius:30px;text-decoration:none;font-weight:bold;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header>
+<h1>MOG DATA HUB</h1>
+<p>Instant • Secure • 24/7 Support — Data delivered in 1-5 minutes</p>
+<div class="badges"><span>✅ Trusted Seller</span><span>⚡ Instant Delivery</span><span>💳 Secure Payment</span><span>🇬🇭 Ghana</span></div>
+</header>
+
+<div class="wrap">
+<div class="search"><input id="searchInput" placeholder="Search bundle... e.g. 10GB MTN" oninput="filterBundles()"></div>
+
+<div class="tabs" id="tabs"></div>
+<div class="grid" id="grid"></div>
+
+<div class="note">💡 <b>How it works:</b> 1. Choose your bundle &nbsp; 2. Tap <b>Buy Now</b> &nbsp; 3. Enter the number to receive data on NexBundle &nbsp; 4. Pay & receive in 1-5 minutes. Service fee included.</div>
+
+<div class="help">
+<h2>Need Help?</h2>
+<p>WhatsApp us on <b>0546377404</b> — we reply fast, day and night.</p>
+<p>Payment is done securely on NexBundle. Your data will be delivered within 1-5 minutes after payment.</p>
+<p><b>Note:</b> Please enter the correct number. Data sent to a wrong number cannot be reversed.</p>
+</div>
+</div>
+
+<a class="whatsapp" href="https://wa.me/233546377404?text=Hello%20MOG%20DATA%20HUB%2C%20I%20need%20help%20with%20data" target="_blank">💬 WhatsApp Us</a>
+<footer>© 2026 MOG DATA HUB • All Rights Reserved</footer>
+
+<script>
+
+// MOG DATA HUB - Settings - Edit here only
+
+const STORE_NAME = "MOG DATA HUB";
+
+const WHATSAPP_NUMBER = "0546377404";
+
+const PAYMENT_NUMBER = "0546377404";
+
+const NEXBUNDLE_LINK = "https://www.nexbundle.com/store.php?s=mog";
+
+
+// All bundles - Price from NexBundle
+
+const BUNDLES = [
+
+  { network: "MTN", size: "1GB", price: 5.50 },
+  { network: "MTN", size: "2GB", price: 10.50 },
+  { network: "MTN", size: "3GB", price: 16.00 },
+  { network: "MTN", size: "4GB", price: 21.00 },
+  { network: "MTN", size: "5GB", price: 27.00 },
+  { network: "MTN", size: "6GB", price: 32.00 },
+  { network: "MTN", size: "8GB", price: 41.00 },
+  { network: "MTN", size: "10GB", price: 50.00 },
+  { network: "MTN", size: "15GB", price: 70.00 },
+  { network: "MTN", size: "20GB", price: 91.00 },
+  { network: "MTN", size: "25GB", price: 110.00 },
+  { network: "MTN", size: "30GB", price: 132.00 },
+  { network: "MTN", size: "40GB", price: 172.00 },
+  { network: "MTN", size: "50GB", price: 220.00 },
+  { network: "MTN", size: "100GB", price: 415.00 },
+
+  { network: "MTN Master", size: "1GB", price: 6.00 },
+  { network: "MTN Master", size: "2GB", price: 11.50 },
+  { network: "MTN Master", size: "3GB", price: 16.50 },
+  { network: "MTN Master", size: "4GB", price: 23.00 },
+  { network: "MTN Master", size: "5GB", price: 29.50 },
+  { network: "MTN Master", size: "6GB", price: 33.00 },
+  { network: "MTN Master", size: "8GB", price: 42.00 },
+  { network: "MTN Master", size: "10GB", price: 52.00 },
+  { network: "MTN Master", size: "15GB", price: 72.00 },
+  { network: "MTN Master", size: "20GB", price: 93.00 },
+  { network: "MTN Master", size: "25GB", price: 113.00 },
+  { network: "MTN Master", size: "30GB", price: 137.00 },
+  { network: "MTN Master", size: "40GB", price: 183.00 },
+  { network: "MTN Master", size: "50GB", price: 231.00 },
+  { network: "MTN Master", size: "100GB", price: 431.00 },
+
+  { network: "MTN Flash", size: "1GB", price: 5.50 },
+  { network: "MTN Flash", size: "2GB", price: 10.50 },
+  { network: "MTN Flash", size: "3GB", price: 16.00 },
+  { network: "MTN Flash", size: "4GB", price: 22.00 },
+  { network: "MTN Flash", size: "5GB", price: 27.00 },
+  { network: "MTN Flash", size: "6GB", price: 32.00 },
+  { network: "MTN Flash", size: "8GB", price: 41.00 },
+  { network: "MTN Flash", size: "10GB", price: 50.00 },
+  { network: "MTN Flash", size: "15GB", price: 70.00 },
+  { network: "MTN Flash", size: "20GB", price: 90.00 },
+  { network: "MTN Flash", size: "25GB", price: 112.00 },
+  { network: "MTN Flash", size: "30GB", price: 134.00 },
+  { network: "MTN Flash", size: "40GB", price: 181.00 },
+  { network: "MTN Flash", size: "50GB", price: 227.00 },
+
+  { network: "Telecel", size: "10GB", price: 46.50 },
+  { network: "Telecel", size: "15GB", price: 63.00 },
+  { network: "Telecel", size: "20GB", price: 81.00 },
+  { network: "Telecel", size: "25GB", price: 103.00 },
+  { network: "Telecel", size: "30GB", price: 121.00 },
+  { network: "Telecel", size: "35GB", price: 141.00 },
+  { network: "Telecel", size: "40GB", price: 153.00 },
+  { network: "Telecel", size: "45GB", price: 177.00 },
+  { network: "Telecel", size: "50GB", price: 206.00 },
+  { network: "Telecel", size: "60GB", price: 229.00 },
+
+  { network: "AirtelTigo", size: "1GB", price: 5.50 },
+  { network: "AirtelTigo", size: "2GB", price: 10.50 },
+  { network: "AirtelTigo", size: "3GB", price: 15.00 },
+  { network: "AirtelTigo", size: "4GB", price: 21.00 },
+  { network: "AirtelTigo", size: "5GB", price: 25.00 },
+  { network: "AirtelTigo", size: "6GB", price: 30.00 },
+  { network: "AirtelTigo", size: "8GB", price: 40.00 },
+  { network: "AirtelTigo", size: "10GB", price: 50.00 },
+  { network: "AirtelTigo", size: "15GB", price: 70.00 },
+  { network: "AirtelTigo", size: "20GB", price: 90.00 },
+  { network: "AirtelTigo", size: "25GB", price: 113.00 },
+  { network: "AirtelTigo", size: "30GB", price: 131.00 },
+  { network: "AirtelTigo", size: "40GB", price: 173.00 },
+  { network: "AirtelTigo", size: "50GB", price: 203.00 },
+  { network: "AirtelTigo", size: "100GB", price: 400.00 }
+
+];
+
+
+// Current selected network
+
+let currentNetwork = "All";
+
+
+// Build tabs
+
+function buildTabs() {
+
+  const networks = ["All", "MTN", "MTN Master", "MTN Flash", "Telecel", "AirtelTigo"];
+
+  const tabsDiv = document.getElementById("tabs");
+
+  tabsDiv.innerHTML = "";
+
+  networks.forEach(function(name) {
+
+    const btn = document.createElement("button");
+
+    btn.textContent = name;
+
+    if (name === currentNetwork) {
+
+      btn.className = "active";
+
+    }
+
+    btn.onclick = function() {
+
+      currentNetwork = name;
+
+      buildTabs();
+
+      showBundles();
+
+    };
+
+    tabsDiv.appendChild(btn);
+
+  });
+
+}
+
+
+// Show bundles
+
+function showBundles() {
+
+  const grid = document.getElementById("grid");
+
+  const search = document.getElementById("searchInput").value.toLowerCase();
+
+  grid.innerHTML = "";
+
+  BUNDLES.forEach(function(item) {
+
+    if (currentNetwork !== "All" && item.network !== currentNetwork) {
+
+      return;
+
+    }
+
+    const text = (item.network + " " + item.size).toLowerCase();
+
+    if (search && !text.includes(search)) {
+
+      return;
+
+    }
+
+    const card = document.createElement("div");
+
+    card.className = "card";
+
+    card.innerHTML = "<h3>" + item.size + "</h3><p>" + item.network + " Data Bundle</p><div class='price'>GH₵ " + item.price.toFixed(2) + "</div><a href='" + NEXBUNDLE_LINK + "'>Buy Now</a>";
+
+    grid.appendChild(card);
+
+  });
+
+}
+
+
+// Search filter
+
+function filterBundles() {
+
+  showBundles();
+
+}
+
+
+// Start
+
+buildTabs();
+
+showBundles();
+
+</script>
+</body>
+</html>
